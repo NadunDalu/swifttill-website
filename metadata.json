@@ -1,0 +1,6 @@
+{
+  "name": "SwiftTill",
+  "description": "Mobile point-of-sale app for independent cafes, bakeries, and shops. Accept tap-to-pay on any phone, keep selling offline, and close shifts in minutes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
