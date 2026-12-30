@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { Check } from 'lucide-react';
 import type { PricingTier } from '../data/catalog';
+import type { AppRoute } from '../utils/router';
 
 interface AccessFormProps {
   selectedPlan: PricingTier['id'];
   billingCycle: 'monthly' | 'annual';
   onChangePlan: (plan: PricingTier['id']) => void;
+  onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
 interface FormValues {
@@ -32,7 +34,12 @@ const BUSINESS_TYPES = [
 
 const DEVICE_COUNTS = ['1 phone', '2–3 phones', '4–8 phones', '9+ phones'];
 
-export function AccessForm({ selectedPlan, billingCycle, onChangePlan }: AccessFormProps) {
+export function AccessForm({
+  selectedPlan,
+  billingCycle,
+  onChangePlan,
+  onNavigate,
+}: AccessFormProps) {
   const [values, setValues] = useState<FormValues>({
     fullName: '',
     businessName: '',
@@ -306,8 +313,30 @@ export function AccessForm({ selectedPlan, billingCycle, onChangePlan }: AccessF
                     >
                       Request Early Access
                     </button>
-                    <p className="text-xs text-ink-soft">
-                      No payment card required to request your invite.
+                    <p className="text-xs text-ink-soft leading-relaxed">
+                      By continuing, you acknowledge our{' '}
+                      <a
+                        href="/privacy-policy"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('/privacy-policy');
+                        }}
+                        className="text-ink underline underline-offset-2 hover:text-accent"
+                      >
+                        Privacy Policy
+                      </a>{' '}
+                      and{' '}
+                      <a
+                        href="/terms-of-service"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('/terms-of-service');
+                        }}
+                        className="text-ink underline underline-offset-2 hover:text-accent"
+                      >
+                        Terms of Service
+                      </a>
+                      . No payment card required.
                     </p>
                   </div>
                 </form>

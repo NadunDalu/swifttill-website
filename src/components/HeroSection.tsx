@@ -35,7 +35,7 @@ export function HeroSection() {
             </div>
 
             <p className="mt-6 text-xs text-ink-soft">
-              PCI-DSS Level 1 encrypted · No monthly hardware lease · Setup under 5 minutes
+              Encrypted contactless payments · No monthly hardware lease · Setup under 5 minutes
             </p>
           </div>
 
